@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jo'rabek Kamolov — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --cream: #fdfcfa;
+    --cream2: #f8f5f0;
+    --cream3: #f0ebe2;
+    --cream4: #e8e0d5;
+    --linen: #ddd5c8;
+    --ink: #1c1816;
+    --ink2: #3a332e;
+    --ink3: #6b5f56;
+    --ink4: #9c9087;
+    --gold: #b8965a;
+    --gold2: #d4aa6a;
+    --gold3: #f0d090;
+    --terracotta: #9b6b4a;
+    --sage: #7a8c75;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* lang bar */
+  .lang-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 56px;
+    height: 64px;
+    background: rgba(253,252,250,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--cream4);
+  }
+
+  .nav-logo {
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .lang-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .lang-btn {
+    background: none; border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink4);
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .lang-btn:hover, .lang-btn.active {
+    color: var(--ink);
+    background: var(--cream3);
+  }
+
+  /* hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 56px 80px;
+    max-width: 1300px;
+    margin: 0 auto;
+    gap: 80px;
+  }
+
+  .hero-left { position: relative; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: slideUp 0.8s 0.1s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Roboto', sans-serif;
+    font-size: clamp(64px, 7vw, 108px);
+    font-weight: 300;
+    line-height: 0.92;
+    color: var(--ink);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: slideUp 0.9s 0.25s ease both;
+  }
+  .hero-name span {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink3);
+    max-width: 440px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: slideUp 0.9s 0.4s ease both;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: slideUp 0.9s 0.55s ease both;
+  }
+
+  .hero-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1px solid var(--cream4);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--ink2);
+    font-size: 13px;
+    font-weight: 400;
+    background: var(--white);
+    transition: all 0.25s;
+    letter-spacing: 0.02em;
+  }
+  .hero-link:hover {
+    border-color: var(--gold);
+    background: var(--cream2);
+    color: var(--terracotta);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(184,150,90,0.12);
+  }
+  .hero-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  /* right panel — quote card */
+  .hero-right {
+    opacity: 0;
+    animation: fadeIn 1.2s 0.7s ease both;
+  }
+
+  .quote-stack {
+    position: relative;
+    padding: 0;
+  }
+
+  .quote-card {
+    background: var(--white);
+    border: 1px solid var(--cream4);
+    border-radius: 20px;
+    padding: 48px 44px;
+    position: relative;
+    box-shadow: 0 4px 40px rgba(28,24,22,0.05), 0 1px 3px rgba(28,24,22,0.04);
+  }
+  .quote-card::before {
+    content: '\201C';
+    position: absolute;
+    top: -16px; left: 36px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 80px;
+    color: var(--gold3);
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink2);
+    margin-bottom: 28px;
+  }
+  .quote-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .stat-box {
+    background: var(--cream2);
+    border: 1px solid var(--cream3);
+    border-radius: 12px;
+    padding: 24px 22px;
+  }
+  .stat-num {
+    font-family: 'Roboto', sans-serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--gold); }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink4);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  /* sections */
+  section {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 100px 56px;
+  }
+
+  .sec-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .sec-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .sec-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: clamp(48px, 5.5vw, 80px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 64px;
+  }
+  .sec-title span { color: var(--gold); font-weight: 500; }
+
+  .divider-line {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 56px;
+  }
+  .divider-line hr {
+    border: none;
+    border-top: 1px solid var(--cream4);
+  }
+
+  /* about */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.95;
+    color: var(--ink3);
+    margin-bottom: 24px;
+  }
+  .about-text strong { font-weight: 500; color: var(--ink2); }
+
+  .ddd-principles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .principle-card {
+    background: var(--white);
+    border: 1px solid var(--cream4);
+    border-radius: 14px;
+    padding: 28px 30px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .principle-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--gold2), var(--terracotta));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .principle-card:hover {
+    box-shadow: 0 8px 32px rgba(28,24,22,0.07);
+    transform: translateX(6px);
+  }
+  .principle-card:hover::after { opacity: 1; }
+
+  .principle-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .principle-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--ink3);
+  }
+
+  /* skills */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--cream4);
+    border-radius: 16px;
+    padding: 30px 26px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(28,24,22,0.07);
+  }
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 18px;
+  }
+
+  .skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill-item {
+    font-family: 'Roboto', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--cream2);
+    padding: 5px 13px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    line-height: 1.3;
+  }
+  .skill-card:hover .skill-item {
+    background: rgba(184,150,90,0.1);
+    color: var(--terracotta);
+  }
+
+  /* experience */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    padding: 44px 48px;
+    background: var(--white);
+    border: 1px solid var(--cream4);
+    border-radius: 20px;
+    transition: all 0.3s;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--gold2), var(--terracotta));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .exp-item:hover {
+    box-shadow: 0 12px 48px rgba(28,24,22,0.08);
+    transform: translateY(-2px);
+  }
+  .exp-item:hover::before { opacity: 1; }
+
+  .exp-co {
+    font-family: 'Roboto', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .exp-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    background: rgba(155,107,74,0.08);
+    padding: 4px 9px;
+    border-radius: 5px;
+  }
+
+  .exp-role-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+  .exp-detail {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink3);
+  }
+
+  /* projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .proj-card {
+    background: var(--white);
+    border: 1px solid var(--cream4);
+    border-radius: 20px;
+    padding: 44px 40px;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold2), var(--terracotta));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .proj-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(28,24,22,0.09);
+  }
+  .proj-card:hover::after { transform: scaleX(1); }
+
+  .proj-num {
+    font-family: 'Roboto', sans-serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--cream3);
+    line-height: 1;
+    margin-bottom: 18px;
+  }
+  .proj-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .proj-desc {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink3);
+    margin-bottom: 26px;
+  }
+  .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .proj-stack span {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--terracotta);
+    background: rgba(155,107,74,0.08);
+    padding: 5px 12px;
+    border-radius: 7px;
+  }
+
+  /* education */
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--cream4);
+    border-radius: 20px;
+    padding: 56px 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .edu-school {
+    font-family: 'Roboto', sans-serif;
+    font-size: 46px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .edu-school strong { font-weight: 600; }
+  .edu-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .edu-desc {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink3);
+  }
+
+  .edu-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .edu-badge-item {
+    background: var(--cream2);
+    border: 1px solid var(--cream3);
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .badge-icon {
+    width: 36px; height: 36px;
+    background: var(--cream3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .badge-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink2);
+    margin-bottom: 3px;
+  }
+  .badge-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink4);
+  }
+
+  /* ddd manifesto */
+  .manifesto {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 72px 64px;
+    margin: 0 56px;
+    max-width: calc(1300px - 112px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .manifesto-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold2);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .manifesto-eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold2);
+  }
+
+  .manifesto-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 56px;
+  }
+  .manifesto-title span {
+    color: var(--gold2);
+    font-weight: 500;
+  }
+
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .m-item {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 28px;
+  }
+  .m-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold2);
+    margin-bottom: 14px;
+    letter-spacing: 0.1em;
+  }
+  .m-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .m-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(253,252,250,0.7);
+  }
+
+  /* footer */
+  footer {
+    text-align: center;
+    padding: 64px 40px;
+    border-top: 1px solid var(--cream4);
+  }
+  .footer-name {
+    font-family: 'Roboto', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .footer-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink4);
+  }
+
+  /* animations */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay { transition-delay: 0.15s; }
+  .reveal-delay2 { transition-delay: 0.28s; }
+
+  /* lang */
+  [data-lang] { display: none; }
+  [data-lang].active { display: block; }
+  [data-lang-i] { display: none; }
+  [data-lang-i].active { display: inline; }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 60px; padding: 100px 28px 60px; }
+    .about-layout { grid-template-columns: 1fr; gap: 48px; }
+    section { padding: 80px 28px; }
+    .divider-line { padding: 0 28px; }
+    .manifesto { margin: 0 28px; padding: 48px 32px; }
+    .manifesto-grid { grid-template-columns: 1fr; gap: 24px; }
+    .exp-item { grid-template-columns: 1fr; gap: 16px; padding: 32px 28px; }
+    .edu-card { grid-template-columns: 1fr; gap: 32px; padding: 40px 32px; }
+    .lang-bar { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <div class="nav-logo">JK<span>.</span></div>
+  <div class="lang-controls">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('uz')">UZ</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span data-lang="en" class="active">Software Engineer</span>
+      <span data-lang="ru">Инженер ПО</span>
+      <span data-lang="uz">Dasturiy ta'minot muhandisi</span>
+    </div>
+
+    <h1 class="hero-name">
+      Jo'rabek <span>Kamolov</span>
+    </h1>
+
+    <p class="hero-desc">
+      <span data-lang="en" class="active">I write code that tells the truth about the domain it lives in. DDD and Clean Architecture aren't just patterns to me — they're the difference between software that decays and software that grows.</span>
+      <span data-lang="ru">Я пишу код, который правдиво отражает предметную область. DDD и Clean Architecture — не просто паттерны, а разница между ПО, которое разрушается, и тем, которое развивается.</span>
+      <span data-lang="uz">Men domenni haqiqatda tasvirlaydigan kod yozaman. DDD va Clean Architecture faqat naqshlar emas — bu chirib ketadigan dastur va o'sadigan dastur o'rtasidagi farq.</span>
+    </p>
+
+    <div class="hero-links">
+      <a href="https://github.com/jurabekkamolovdev" target="_blank" class="hero-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/jo-rabek-kamolov-891818285/" target="_blank" class="hero-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://leetcode.com/u/jorabekkamolov/" target="_blank" class="hero-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+        LeetCode
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="quote-stack">
+      <div class="quote-card">
+        <p class="quote-text">
+          <span data-lang="en" class="active">The goal of software design is to create chunks of software — classes and methods — that allow us to add new features by writing new code, not by changing old code.</span>
+          <span data-lang="ru">Цель проектирования ПО — создать блоки, позволяющие добавлять функции написанием нового кода, а не изменением старого.</span>
+          <span data-lang="uz">Dasturiy ta'minotni loyihalashning maqsadi — yangi kod yozish orqali, eski kodni o'zgartirmasdan yangi imkoniyatlar qo'shish mumkin bo'lgan bloklar yaratish.</span>
+        </p>
+        <div class="quote-attr">
+          <span data-lang="en" class="active">Robert C. Martin — Clean Architecture</span>
+          <span data-lang="ru">Роберт К. Мартин — Clean Architecture</span>
+          <span data-lang="uz">Robert C. Martin — Clean Architecture</span>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="stat-box">
+          <div class="stat-num">1<span>+</span></div>
+          <div class="stat-label">
+            <span data-lang="en" class="active">Year at Payme Fintech</span>
+            <span data-lang="ru">Год в Payme Fintech</span>
+            <span data-lang="uz">Payme Fintech'da yil</span>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5<span>+</span></div>
+          <div class="stat-label">
+            <span data-lang="en" class="active">Production systems built</span>
+            <span data-lang="ru">Боевых систем создано</span>
+            <span data-lang="uz">Ishlab chiqilgan tizimlar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-line"><hr></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-eyebrow reveal">
+    <span data-lang="en" class="active">01 / About</span>
+    <span data-lang="ru">01 / Обо мне</span>
+    <span data-lang="uz">01 / Men haqimda</span>
+  </div>
+  <h2 class="sec-title reveal">
+    <span data-lang="en" class="active">Code that <span>speaks</span> the domain's language</span>
+    <span data-lang="ru">Код, который говорит <span>на языке домена</span></span>
+    <span data-lang="uz">Domen tilida <span>so'zlaydigan</span> kod</span>
+  </h2>
+
+  <div class="about-layout">
+    <div>
+      <div data-lang="en" class="active">
+        <div class="about-text">
+          <p>I'm a Software Engineer with a deep conviction that <strong>how you structure code matters as much as what it does.</strong> My craft is building systems where the architecture mirrors the business problem — where reading the code feels like reading a business specification.</p>
+          <p><strong>Domain-Driven Design</strong> taught me that software's biggest risk isn't technical complexity — it's the gap between what developers build and what the business actually needs. I close that gap by making the domain model the heart of every system.</p>
+          <p><strong>Clean Architecture</strong> is my promise to future developers: your business logic will never be held hostage by a database, a framework, or an API. The core stays pure. Dependencies point inward. The system breathes.</p>
+        </div>
+      </div>
+      <div data-lang="ru">
+        <div class="about-text">
+          <p>Я инженер программного обеспечения с убеждением, что <strong>структура кода так же важна, как и его функциональность.</strong> Моё дело — строить системы, где архитектура отражает бизнес-задачу, а чтение кода похоже на чтение бизнес-спецификации.</p>
+          <p><strong>Domain-Driven Design</strong> научил меня, что главный риск ПО — не техническая сложность, а разрыв между тем, что строят разработчики, и тем, что реально нужно бизнесу. Я устраняю этот разрыв, делая доменную модель сердцем каждой системы.</p>
+          <p><strong>Clean Architecture</strong> — моё обещание будущим разработчикам: бизнес-логика никогда не будет заложницей базы данных, фреймворка или API. Ядро остаётся чистым. Зависимости направлены внутрь. Система дышит.</p>
+        </div>
+      </div>
+      <div data-lang="uz">
+        <div class="about-text">
+          <p>Men <strong>kod strukturasi uning nima qilishidan kam ahamiyatli emas</strong> degan chuqur e'tiqodga ega dasturiy ta'minot muhandisiman. Mening ishim — arxitektura biznes muammosini aks ettirgan, kodni o'qish biznes spetsifikatsiyasini o'qishdek his qildiradigan tizimlar qurish.</p>
+          <p><strong>Domain-Driven Design</strong> menga dasturiy ta'minotning eng katta xavfi texnik murakkablik emas — dasturchilar qurgan va biznes haqiqatda kerak bo'lgan narsalar orasidagi bo'shliq ekanligini o'rgatdi.</p>
+          <p><strong>Clean Architecture</strong> — kelajakdagi dasturchilarga va'dam: biznes mantig'ingiz hech qachon ma'lumotlar bazasi, framework yoki API tomonidan garovda bo'lmaydi. Yadro toza qoladi. Bog'liqliklar ichkariga qaraydi.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ddd-principles reveal reveal-delay">
+      <div class="principle-card">
+        <div class="principle-title">Ubiquitous Language</div>
+        <div class="principle-body">
+          <span data-lang="en" class="active">Every class name, method, and variable speaks the language of the business. Developers and domain experts share a single vocabulary — no translation required.</span>
+          <span data-lang="ru">Каждый класс, метод и переменная говорят на языке бизнеса. Разработчики и эксперты домена используют единый словарь — перевод не нужен.</span>
+          <span data-lang="uz">Har bir klass nomi, metod va o'zgaruvchi biznes tilida gapiradi. Dasturchilar va domen ekspertlari bitta lug'atni baham ko'radi — tarjima kerak emas.</span>
+        </div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-title">Bounded Contexts</div>
+        <div class="principle-body">
+          <span data-lang="en" class="active">Complex domains are divided into coherent, autonomous contexts. Each context owns its model. Contracts between them are explicit. Chaos stays out.</span>
+          <span data-lang="ru">Сложные домены разбиваются на связные автономные контексты. Каждый контекст владеет своей моделью. Контракты между ними явны. Хаос не проходит.</span>
+          <span data-lang="uz">Murakkab domenlar izchil, avtonom kontekstlarga bo'linadi. Har bir kontekst o'z modelini egallaydi. Ular orasidagi shartnomalar aniq. Tartibsizlik kiritmaydi.</span>
+        </div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-title">Hexagonal Architecture</div>
+        <div class="principle-body">
+          <span data-lang="en" class="active">Ports and adapters keep the domain blind to infrastructure. Swap databases, swap frameworks, swap APIs — the core never notices.</span>
+          <span data-lang="ru">Порты и адаптеры делают домен слепым к инфраструктуре. Меняйте базы данных, фреймворки, API — ядро не заметит.</span>
+          <span data-lang="uz">Portlar va adapterlar domenni infratuzilmadan bexabar saqlaydi. Ma'lumotlar bazasini, framework'ni, API'ni almashtiring — yadro sezmayd.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DDD MANIFESTO BLOCK -->
+<div class="manifesto reveal">
+  <div class="manifesto-eyebrow">
+    <span data-lang="en" class="active">Engineering Philosophy</span>
+    <span data-lang="ru">Философия разработки</span>
+    <span data-lang="uz">Muhandislik falsafasi</span>
+  </div>
+  <h2 class="manifesto-title">
+    <span data-lang="en" class="active">Software that <span>respects</span> its future self — and the developers who inherit it</span>
+    <span data-lang="ru">Программное обеспечение, которое <span>уважает</span> себя в будущем и разработчиков, которые унаследуют его</span>
+    <span data-lang="uz">O'zining kelajagini va uni meros oluvchi dasturchilarni <span>hurmat qiladigan</span> dasturiy ta'minot</span>
+  </h2>
+  <div class="manifesto-grid">
+    <div class="m-item">
+      <div class="m-num">01 — Make it obvious</div>
+      <div class="m-title">
+        <span data-lang="en" class="active">Screaming Architecture</span>
+        <span data-lang="ru">Кричащая архитектура</span>
+        <span data-lang="uz">Qichqiradigan arxitektura</span>
+      </div>
+      <div class="m-body">
+        <span data-lang="en" class="active">A new developer opens the project and immediately understands what it does — not how it's built. The folder structure shouts "Clinic Management" not "NestJS App".</span>
+        <span data-lang="ru">Новый разработчик открывает проект и сразу понимает, что он делает, а не как построен. Структура папок кричит «Управление клиникой», а не «NestJS App».</span>
+        <span data-lang="uz">Yangi dasturchi loyihani ochadi va darhol u nima qilishini tushunadi — qanday qurilganligi emas. Papka strukturasi "NestJS ilovasi" emas, "Klinika boshqaruvi" deb qichqiradi.</span>
+      </div>
+    </div>
+    <div class="m-item">
+      <div class="m-num">02 — Make it honest</div>
+      <div class="m-title">
+        <span data-lang="en" class="active">Rich Domain Models</span>
+        <span data-lang="ru">Богатые доменные модели</span>
+        <span data-lang="uz">Boy domen modellari</span>
+      </div>
+      <div class="m-body">
+        <span data-lang="en" class="active">Business rules live inside domain objects — not sprinkled across services. An Order knows whether it can be cancelled. It doesn't need a service to ask.</span>
+        <span data-lang="ru">Бизнес-правила живут внутри доменных объектов, а не разбросаны по сервисам. Order знает, можно ли его отменить. Ему не нужен сервис, чтобы спросить.</span>
+        <span data-lang="uz">Biznes qoidalar domen obyektlari ichida yashaydi — servislar bo'ylab tarqalmagan. Order bekor qilinishi mumkinligini biladi. Buning uchun servisga murojaat qilishi shart emas.</span>
+      </div>
+    </div>
+    <div class="m-item">
+      <div class="m-num">03 — Make it durable</div>
+      <div class="m-title">
+        <span data-lang="en" class="active">Dependency Rule</span>
+        <span data-lang="ru">Правило зависимостей</span>
+        <span data-lang="uz">Bog'liqlik qoidasi</span>
+      </div>
+      <div class="m-body">
+        <span data-lang="en" class="active">Dependencies only point inward. The domain has zero knowledge of Postgres, Redis, or Express. Infrastructure is a plug-in. The business logic is the engine.</span>
+        <span data-lang="ru">Зависимости направлены только внутрь. Домен ничего не знает о Postgres, Redis или Express. Инфраструктура — плагин. Бизнес-логика — двигатель.</span>
+        <span data-lang="uz">Bog'liqliklar faqat ichkariga qaraydi. Domenning Postgres, Redis yoki Express haqida hech qanday bilimi yo'q. Infratuzilma — plagin. Biznes mantig'i — dvigatel.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider-line" style="margin-top: 80px;"><hr></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-eyebrow reveal">
+    <span data-lang="en" class="active">02 / Skills</span>
+    <span data-lang="ru">02 / Навыки</span>
+    <span data-lang="uz">02 / Ko'nikmalar</span>
+  </div>
+  <h2 class="sec-title reveal">
+    <span data-lang="en" class="active"><span>Tools</span> & Technologies</span>
+    <span data-lang="ru"><span>Инструменты</span> и технологии</span>
+    <span data-lang="uz"><span>Vositalar</span> va texnologiyalar</span>
+  </h2>
+
+  <div class="skills-layout reveal reveal-delay">
+    <div class="skill-card">
+      <div class="skill-cat">
+        <span data-lang="en" class="active">Languages</span>
+        <span data-lang="ru">Языки</span>
+        <span data-lang="uz">Tillar</span>
+      </div>
+      <div class="skill-items">
+        <span class="skill-item">JavaScript</span>
+        <span class="skill-item">Python</span>
+        <span class="skill-item">C++</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Backend</div>
+      <div class="skill-items">
+        <span class="skill-item">NestJS</span>
+        <span class="skill-item">Django</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Frontend</div>
+      <div class="skill-items">
+        <span class="skill-item">React</span>
+        <span class="skill-item">Vue</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">
+        <span data-lang="en" class="active">Databases</span>
+        <span data-lang="ru">Базы данных</span>
+        <span data-lang="uz">Ma'lumotlar bazasi</span>
+      </div>
+      <div class="skill-items">
+        <span class="skill-item">PostgreSQL</span>
+        <span class="skill-item">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">
+        <span data-lang="en" class="active">Architecture</span>
+        <span data-lang="ru">Архитектура</span>
+        <span data-lang="uz">Arxitektura</span>
+      </div>
+      <div class="skill-items">
+        <span class="skill-item">DDD</span>
+        <span class="skill-item">Clean Arch</span>
+        <span class="skill-item">SOLID</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"><hr></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-eyebrow reveal">
+    <span data-lang="en" class="active">03 / Experience</span>
+    <span data-lang="ru">03 / Опыт</span>
+    <span data-lang="uz">03 / Tajriba</span>
+  </div>
+  <h2 class="sec-title reveal">
+    <span data-lang="en" class="active">Where I've <span>built</span> things</span>
+    <span data-lang="ru">Где я <span>строил</span> системы</span>
+    <span data-lang="uz">Tizimlar <span>qurgan</span> joyim</span>
+  </h2>
+
+  <div class="exp-item reveal">
+    <div>
+      <div class="exp-co">Payme</div>
+      <div class="exp-tag">Uzbekistan · Fintech</div>
+    </div>
+    <div>
+      <div class="exp-role-title">
+        <span data-lang="en" class="active">Software Engineer — Merchant Finance Service</span>
+        <span data-lang="ru">Инженер программного обеспечения — Merchant Finance Service</span>
+        <span data-lang="uz">Dasturiy ta'minot muhandisi — Merchant Finance Service</span>
+      </div>
+      <div class="exp-detail">
+        <span data-lang="en" class="active">Worked within the engineering team at Payme — Uzbekistan's leading fintech company and top payment processing platform. Built robust, high-throughput backend services for the Merchant Finance domain. Applied DDD principles to model complex financial workflows: disbursements, reconciliations, and merchant credit operations. Every feature was designed to survive growth — not just pass today's test.</span>
+        <span data-lang="ru">Работал в команде инженеров Payme — ведущей финтех-компании Узбекистана. Создавал надёжные высокопроизводительные бэкенд-сервисы для домена Merchant Finance. Применял принципы DDD для моделирования сложных финансовых процессов: выплат, сверок и кредитных операций для мерчантов. Каждая функция проектировалась для роста — не только для прохождения текущих тестов.</span>
+        <span data-lang="uz">Payme — O'zbekistonning yetakchi fintech kompaniyasida muhandislar jamoasida ishladim. Merchant Finance domeni uchun ishonchli, yuqori o'tkazuvchanlikdagi backend xizmatlarini yaratdim. DDD tamoyillarini murakkab moliyaviy jarayonlarni modellashtirish uchun qo'lladim: to'lovlar, yarashtirish va merchant kredit operatsiyalari. Har bir xususiyat o'sishga emas, faqat bugungi testdan o'tishga emas, bardosh berish uchun loyihalangan.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"><hr></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-eyebrow reveal">
+    <span data-lang="en" class="active">04 / Projects</span>
+    <span data-lang="ru">04 / Проекты</span>
+    <span data-lang="uz">04 / Loyihalar</span>
+  </div>
+  <h2 class="sec-title reveal">
+    <span data-lang="en" class="active">Selected <span>Work</span></span>
+    <span data-lang="ru">Избранные <span>работы</span></span>
+    <span data-lang="uz">Tanlangan <span>ishlar</span></span>
+  </h2>
+
+  <div class="projects-grid">
+    <div class="proj-card reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-title">
+        <span data-lang="en" class="active">Clinic Management Platform</span>
+        <span data-lang="ru">Платформа управления клиниками</span>
+        <span data-lang="uz">Klinika boshqaruv platformasi</span>
+      </div>
+      <div class="proj-desc">
+        <span data-lang="en" class="active">A comprehensive platform bridging patients and doctors. Modelled around the healthcare domain — appointments, records, and communication designed with a DDD core. The architecture ensures that adding a new clinic type or workflow requires writing new code, never touching the existing domain logic.</span>
+        <span data-lang="ru">Комплексная платформа, связывающая пациентов и врачей. Смоделирована вокруг домена здравоохранения — записи, документы и общение построены с DDD-ядром. Архитектура обеспечивает добавление нового типа клиники без изменения существующей доменной логики.</span>
+        <span data-lang="uz">Bemorlar va shifokorlarni bog'laydigan kompleks platforma. Sog'liqni saqlash domeni atrofida modellashtirilib — qabullar, yozuvlar va muloqot DDD yadrosi bilan loyihalangan. Arxitektura yangi klinika turini yoki jarayonni qo'shishda mavjud domen mantig'ini o'zgartirishni talab qilmaydi.</span>
+      </div>
+      <div class="proj-stack">
+        <span>NestJS</span><span>PostgreSQL</span><span>DDD</span><span>Clean Arch</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"><hr></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-eyebrow reveal">
+    <span data-lang="en" class="active">05 / Education</span>
+    <span data-lang="ru">05 / Образование</span>
+    <span data-lang="uz">05 / Ta'lim</span>
+  </div>
+  <h2 class="sec-title reveal">
+    <span data-lang="en" class="active">Where I <span>learned</span> to think in systems</span>
+    <span data-lang="ru">Где я <span>научился</span> мыслить системами</span>
+    <span data-lang="uz">Tizimlar bilan o'ylashni <span>o'rgangan</span> joyim</span>
+  </h2>
+
+  <div class="edu-card reveal">
+    <div>
+      <div class="edu-sub">
+        <span data-lang="en" class="active">Peer-to-Peer Learning · Project Based</span>
+        <span data-lang="ru">Взаимное обучение · Проектный подход</span>
+        <span data-lang="uz">Hamkor o'rganish · Loyihaga asoslangan</span>
+      </div>
+      <div class="edu-school">Programming <strong>School 21</strong></div>
+      <div class="edu-desc">
+        <span data-lang="en" class="active">Trained at Programming School 21 — an intensive, project-based learning environment modelled after École 42. No teachers. No lectures. Real projects, real peers, real feedback. This is where I learned that the hardest bugs to fix are the ones in your thinking, not your code.</span>
+        <span data-lang="ru">Обучение в Programming School 21 — интенсивной проектной среде по образцу École 42. Без преподавателей. Без лекций. Реальные проекты, реальные коллеги, реальная обратная связь. Именно здесь я понял, что самые трудные баги — в мышлении, а не в коде.</span>
+        <span data-lang="uz">Programming School 21 da ta'lim oldim — École 42 namunasida qurilgan intensiv, loyihaga asoslangan muhit. O'qituvchi yo'q. Ma'ruza yo'q. Haqiqiy loyihalar, haqiqiy hamkorlar, haqiqiy fikr-mulohaza. Aynan shu yerda eng qiyin buglar kod emas, fikrlashda ekanligini tushundim.</span>
+      </div>
+    </div>
+    <div class="edu-badges">
+      <div class="edu-badge-item">
+        <div class="badge-info">
+          <div class="badge-title">
+            <span data-lang="en" class="active">Algorithmic Thinking</span>
+            <span data-lang="ru">Алгоритмическое мышление</span>
+            <span data-lang="uz">Algoritmik fikrlash</span>
+          </div>
+          <div class="badge-sub">
+            <span data-lang="en" class="active">Systems programming & data structures</span>
+            <span data-lang="ru">Системное программирование и структуры данных</span>
+            <span data-lang="uz">Tizimli dasturlash va ma'lumotlar tuzilmalari</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu-badge-item">
+        <div class="badge-info">
+          <div class="badge-title">
+            <span data-lang="en" class="active">Collaborative Engineering</span>
+            <span data-lang="ru">Командная разработка</span>
+            <span data-lang="uz">Jamoaviy muhandislik</span>
+          </div>
+          <div class="badge-sub">
+            <span data-lang="en" class="active">Peer reviews, code critique, ownership</span>
+            <span data-lang="ru">Code review, критика кода, ответственность</span>
+            <span data-lang="uz">Hamkorlik sharhlari, kod tanqidi, mas'uliyat</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu-badge-item">
+        <div class="badge-info">
+          <div class="badge-title">
+            <span data-lang="en" class="active">Real Project Delivery</span>
+            <span data-lang="ru">Реальная сдача проектов</span>
+            <span data-lang="uz">Haqiqiy loyiha topshirish</span>
+          </div>
+          <div class="badge-sub">
+            <span data-lang="en" class="active">Ship or fail — no middle ground</span>
+            <span data-lang="ru">Сдать или провалиться — без компромиссов</span>
+            <span data-lang="uz">Topshir yoki muvaffaqiyatsiz bo'l</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Jo'rabek Kamolov</div>
+  <div class="footer-sub">
+    <span data-lang="en" class="active">Software Engineer · DDD · Clean Architecture · Fintech</span>
+    <span data-lang="ru">Инженер ПО · DDD · Clean Architecture · Fintech</span>
+    <span data-lang="uz">Dasturiy ta'minot muhandisi · DDD · Clean Architecture · Fintech</span>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('active', el.dataset.lang === lang);
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
